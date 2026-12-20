@@ -34,3 +34,29 @@ mvn test-compile org.pitest:pitest-maven:mutationCoverage   # тайлан: targ
 
 Эхлэлийн 8 тест яагаад барьсангүй: тэд ангийн ДУНДААС (3, 12, 30, 70 нас) утга авсан тул 5/6, 64/65 заагийг огт шалгаагүй;
 `weekendCostsMore` нь зөвхөн чиглэлийг (`>`) шалгадаг сул assert тул 10500 > 10000 гэж ногоон гарсан.
+
+## Mutation score (PR #2)
+
+| Хэмжилт | Код | Тестүүд | Generated | Killed | Score | Нотолгоо |
+|---------|-----|---------|-----------|--------|-------|----------|
+| Эхлэл | алдаатай (starter) | эхлэлийн 8 тест | 31 | 23 | 74% | `results/pit-start.txt` |
+| PR #2 өмнө | зассан (PR #1) | 8 + T1–T25 (33 тест) | 31 | 31 | 100% | `results/pit-before.txt` |
+| PR #2 дараа | зассан | 33 тест (өөрчлөлтгүй) | 31 | 31 | 100% | `results/pit-after.txt` |
+
+**Амьд мутант үлдээгүй тул шинэ тест нэмээгүй.** PR #1-ийн зааг тестүүд эхлэлд амьд байсан 8 мутантыг бүгдийг нь аль хэдийн алсан.
+Нотолгоо: `results/pit-kill-matrix.txt` (`-DfullMutationMatrix=true`) — мутант бүрийг ямар тест алсан;
+«only PR #1 tests kill this» гэсэн 8 мөр = эхлэлийн 8 тестийн АЛЬ Ч НЬ алж чаддаггүй мутантууд (31 − 23 = 8):
+
+| Мөр | Мутант | Юу болж хувирав | Алсан тест | Яагаад эхлэлийн тест алсангүй |
+|-----|--------|-----------------|------------|-------------------------------|
+| 33 | ConditionalsBoundary | `age < 0` → `age <= 0` | T2 `basePrice(0)` | 0 настай тест байгаагүй |
+| 33 | ConditionalsBoundary | `age > 120` → `age >= 120` | T9 `basePrice(120)` | 120 настай тест байгаагүй |
+| 33 | RemoveConditional (ORDER_ELSE) | `age > 120` шалгалт устсан | T10 `basePrice(121)`, T25 | 120-оос дээш насны тест байгаагүй |
+| 36 | ConditionalsBoundary | `age <= 5` → `age < 5` | T3 `basePrice(5)` | 3 нас = ангийн дунд, 5/6 зааг шалгагдаагүй |
+| 39 | ConditionalsBoundary | `age <= 17` → `age < 17` | T5 `basePrice(17)` | 12 нас = ангийн дунд |
+| 42 | ConditionalsBoundary | `age >= 65` → `age > 65` | T8 `basePrice(65)` | 70 нас = ангийн дунд |
+| 55 | Math | `price / 5` → `price * 5` | T19–T22 (яг үнэ) | `weekendCostsMore` зөвхөн `>`-г шалгадаг сул assert |
+| 57 | RemoveConditional (ORDER_IF) | `groupSize >= 10` → үргэлж true | T16, T17, T19, T21 | groupSize < 10 үед үнийг ЯГ шалгасан тест байгаагүй |
+
+5 ConditionalsBoundary + 1 ORDER_ELSE + 1 ORDER_IF + 1 Math = `pit-start.txt`-ийн SURVIVED тоонуудтай яг таарна.
+Сургамж: мөрийн хамралт эхнээсээ 100% байсан ч score 74% — мутант алах нь хамралт биш, ЗААГ утга ба ЯГ assert-аас хамаарна.

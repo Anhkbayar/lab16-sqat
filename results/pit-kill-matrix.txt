@@ -1,0 +1,33 @@
+# PIT kill matrix (mvn -B test-compile org.pitest:pitest-maven:mutationCoverage -DoutputFormats=XML -DfullMutationMatrix=true)
+# line | mutator | description | killing tests (T-id = test-design.md; others = starter tests)
+ 33 | ConditionalsBoundaryMutator          | KILLED | changed conditional boundary | T2  <-- only PR #1 tests kill this
+ 33 | ConditionalsBoundaryMutator          | KILLED | changed conditional boundary | T9  <-- only PR #1 tests kill this
+ 33 | RemoveConditionalMutator_ORDER_ELSE  | KILLED | removed conditional - replaced comparison check with false | T2, T3, T4, T5, T6, T7, T8, T9, T11, T12, T13, T14, T16, T17, T18, T19, T20, T21, T22, T23, adultPrice, childPrice, groupDiscountWeekday, seniorPrice, toddlerFree, weekendCostsMore
+ 33 | RemoveConditionalMutator_ORDER_ELSE  | KILLED | removed conditional - replaced comparison check with false | T10, T25  <-- only PR #1 tests kill this
+ 33 | RemoveConditionalMutator_ORDER_IF    | KILLED | removed conditional - replaced comparison check with true | T1, T24, negativeAgeThrows
+ 33 | RemoveConditionalMutator_ORDER_IF    | KILLED | removed conditional - replaced comparison check with true | T2, T3, T4, T5, T6, T7, T8, T9, T11, T12, T13, T14, T16, T17, T18, T19, T20, T21, T22, T23, adultPrice, childPrice, groupDiscountWeekday, seniorPrice, toddlerFree, weekendCostsMore
+ 36 | ConditionalsBoundaryMutator          | KILLED | changed conditional boundary | T3  <-- only PR #1 tests kill this
+ 36 | RemoveConditionalMutator_ORDER_ELSE  | KILLED | removed conditional - replaced comparison check with false | T2, T3, T11, T23, toddlerFree
+ 36 | RemoveConditionalMutator_ORDER_IF    | KILLED | removed conditional - replaced comparison check with true | T4, T5, T6, T7, T8, T9, T12, T13, T14, T16, T17, T18, T19, T20, T21, T22, adultPrice, childPrice, groupDiscountWeekday, seniorPrice, weekendCostsMore
+ 39 | ConditionalsBoundaryMutator          | KILLED | changed conditional boundary | T5  <-- only PR #1 tests kill this
+ 39 | RemoveConditionalMutator_ORDER_ELSE  | KILLED | removed conditional - replaced comparison check with false | T4, T5, T12, T21, childPrice
+ 39 | RemoveConditionalMutator_ORDER_IF    | KILLED | removed conditional - replaced comparison check with true | T6, T7, T8, T9, T13, T14, T16, T17, T18, T19, T20, T22, adultPrice, groupDiscountWeekday, seniorPrice
+ 40 | PrimitiveReturnsMutator              | KILLED | replaced int return with 0 for mn/edu/must/sqat/TicketPricing::basePrice | T4, T5, T12, T21, childPrice
+ 42 | ConditionalsBoundaryMutator          | KILLED | changed conditional boundary | T8  <-- only PR #1 tests kill this
+ 42 | RemoveConditionalMutator_ORDER_ELSE  | KILLED | removed conditional - replaced comparison check with false | T8, T9, T14, T22, seniorPrice
+ 42 | RemoveConditionalMutator_ORDER_IF    | KILLED | removed conditional - replaced comparison check with true | T6, T7, T13, T16, T17, T18, T19, T20, adultPrice, groupDiscountWeekday
+ 43 | PrimitiveReturnsMutator              | KILLED | replaced int return with 0 for mn/edu/must/sqat/TicketPricing::basePrice | T8, T9, T14, T22, seniorPrice
+ 45 | PrimitiveReturnsMutator              | KILLED | replaced int return with 0 for mn/edu/must/sqat/TicketPricing::basePrice | T6, T7, T13, T16, T17, T18, T19, T20, adultPrice, groupDiscountWeekday, weekendCostsMore
+ 50 | ConditionalsBoundaryMutator          | KILLED | changed conditional boundary | T16, T19, T21, weekendCostsMore
+ 50 | RemoveConditionalMutator_ORDER_ELSE  | KILLED | removed conditional - replaced comparison check with false | finalPriceRejectsGroupSizeZero, zeroGroupThrows
+ 50 | RemoveConditionalMutator_ORDER_IF    | KILLED | removed conditional - replaced comparison check with true | T16, T17, T18, T19, T20, T21, T22, T23, groupDiscountWeekday, weekendCostsMore
+ 54 | RemoveConditionalMutator_EQUAL_ELSE  | KILLED | removed conditional - replaced equality check with false | T19, T20, T21, T22, weekendCostsMore
+ 54 | RemoveConditionalMutator_EQUAL_IF    | KILLED | removed conditional - replaced equality check with true | T16, T17, T18, groupDiscountWeekday, weekendCostsMore
+ 55 | MathMutator                          | KILLED | Replaced integer division with multiplication | T19, T20, T21, T22  <-- only PR #1 tests kill this
+ 55 | MathMutator                          | KILLED | Replaced integer addition with subtraction | T19, T20, T21, T22, weekendCostsMore
+ 57 | ConditionalsBoundaryMutator          | KILLED | changed conditional boundary | T18, T20, T22, groupDiscountWeekday
+ 57 | RemoveConditionalMutator_ORDER_ELSE  | KILLED | removed conditional - replaced comparison check with false | T18, T20, T22, groupDiscountWeekday
+ 57 | RemoveConditionalMutator_ORDER_IF    | KILLED | removed conditional - replaced comparison check with true | T16, T17, T19, T21  <-- only PR #1 tests kill this
+ 58 | MathMutator                          | KILLED | Replaced integer multiplication with division | T18, T20, T22, groupDiscountWeekday
+ 58 | MathMutator                          | KILLED | Replaced integer division with multiplication | T18, T20, T22, groupDiscountWeekday
+ 60 | PrimitiveReturnsMutator              | KILLED | replaced int return with 0 for mn/edu/must/sqat/TicketPricing::finalPrice | T16, T17, T18, T19, T20, T21, T22, groupDiscountWeekday, weekendCostsMore
